@@ -62,6 +62,13 @@ export default function ProductArt({ kind, accent = '#00c8ff', variant = 'hero',
       <Stars scene={scene} />
       {scene && <Skyline accent={accent} />}
 
+      {/* futuristic HUD reticle & corner brackets */}
+      <g stroke={accent} strokeOpacity={0.22} fill="none">
+        <circle cx="200" cy="148" r="102" strokeDasharray="6 6" strokeWidth="1" />
+        <circle cx="200" cy="148" r="126" strokeOpacity={0.1} strokeWidth="1" />
+        <path d="M18 28 V16 H30 M370 16 H382 V28 M18 272 V284 H30 M370 284 H382 V272" strokeOpacity={0.35} strokeWidth="1.2" />
+      </g>
+
       {/* exhibition platform */}
       <ellipse cx="200" cy="248" rx="150" ry="26" fill={`url(#${id('floor')})`} />
       <ellipse cx="200" cy="248" rx="118" ry="17" fill="none" stroke={accent} strokeOpacity={0.7} strokeWidth="1.5" />

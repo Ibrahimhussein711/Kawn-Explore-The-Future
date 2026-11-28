@@ -12,7 +12,7 @@ export default function CategoryCard({ category, className = '', showDescription
       <div className="absolute inset-0 -z-10 transition-transform duration-700 group-hover:scale-110">
         <ProductArt kind={category.kind} accent={category.accent} scene title={category.name} />
       </div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-bg via-bg/30 to-transparent" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-bg via-bg/80 to-transparent" />
       <div className="flex h-full min-h-[190px] flex-col justify-end p-5">
         <div className="flex items-end justify-between gap-3">
           <div>

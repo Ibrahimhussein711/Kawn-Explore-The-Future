@@ -185,8 +185,10 @@ export default function ThreeDViewer({ product, view, onViewChange }: Props) {
   const [pseudoFull, setPseudoFull] = useState(false)
   const [glbFailed, setGlbFailed] = useState(false)
   const [hovering, setHovering] = useState(false)
+  const [modeOverride, setModeOverride] = useState<{ id: string; sketchfab: boolean } | null>(null)
   const webgl = useMemo(() => hasWebGL(), [])
   const isFull = nativeFull || pseudoFull
+  const useSketchfab = Boolean(product.sketchfabUrl) && (modeOverride?.id === product.id ? modeOverride.sketchfab : true)
 
   const flyTo = useCallback((pos: V3) => { goalId.current += 1; setGoal({ pos, id: goalId.current }) }, [])
 
@@ -232,7 +234,33 @@ export default function ThreeDViewer({ product, view, onViewChange }: Props) {
   return (
     <div ref={wrapRef} onPointerEnter={() => setHovering(true)} onPointerLeave={() => setHovering(false)}
       className={`glass glow-border relative overflow-hidden bg-[radial-gradient(ellipse_at_50%_60%,rgba(22,119,255,.22),transparent_65%)] ${isFull ? (pseudoFull ? 'fixed inset-0 z-[60] h-screen rounded-none' : 'h-screen rounded-none') : 'h-[62vh] min-h-[440px] rounded-3xl'}`}>
-      {webgl ? (
+      {product.sketchfabUrl && (
+        <div className="absolute left-4 top-4 z-20 flex items-center gap-1 rounded-full border border-line bg-bg/80 p-1 backdrop-blur">
+          <button
+            type="button"
+            onClick={() => setModeOverride({ id: product.id, sketchfab: true })}
+            className={`rounded-full px-3 py-1 text-xs font-semibold transition ${useSketchfab ? 'bg-brand text-white' : 'text-muted hover:text-white'}`}
+          >
+            Sketchfab 3D
+          </button>
+          <button
+            type="button"
+            onClick={() => setModeOverride({ id: product.id, sketchfab: false })}
+            className={`rounded-full px-3 py-1 text-xs font-semibold transition ${!useSketchfab ? 'bg-brand text-white' : 'text-muted hover:text-white'}`}
+          >
+            KAWN Studio
+          </button>
+        </div>
+      )}
+      {useSketchfab && product.sketchfabUrl ? (
+        <iframe
+          title={`${product.name} Sketchfab 3D model`}
+          src={product.sketchfabUrl}
+          className="h-full w-full border-0"
+          allow="autoplay; fullscreen; xr-spatial-tracking"
+          allowFullScreen
+        />
+      ) : webgl ? (
         <ErrorBoundary fallback={<ViewerFallback product={product} message="The 3D renderer hit a problem, so a static preview is shown instead." />}>
           <Canvas camera={{ position: VIEW_PRESETS.hero.position, fov: 38, near: 0.1, far: 100 }} dpr={[1, 1.75]} gl={{ antialias: true, powerPreference: 'high-performance' }} aria-label={`Interactive 3D model of ${product.name}`}>
             <Suspense fallback={null}>

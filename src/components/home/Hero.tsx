@@ -6,7 +6,7 @@ export default function Hero() {
   return (
     <section className="relative isolate overflow-hidden">
       <div className="absolute inset-0 -z-10"><HeroScene /></div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-bg via-bg/70 to-transparent" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-bg via-bg/85 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-bg to-transparent" />
       <div className="mx-auto flex min-h-[88vh] max-w-7xl flex-col justify-center px-4 pb-24 pt-28 sm:px-6">
         <p className="tech-label animate-fade-up mb-5 text-xs text-neon">Digital Exhibition · 2050</p>

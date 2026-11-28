@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { Menu, Search, ShoppingCart, User, X } from 'lucide-react'
+import { Menu, Moon, Search, ShoppingCart, Sun, User, X } from 'lucide-react'
 import Logo from '../common/Logo'
 import SearchOverlay from './SearchOverlay'
-import { selectCartCount, useCart } from '../../store'
+import { selectCartCount, useCart, useTheme } from '../../store'
 
 const links = [
   { to: '/', label: 'Home', end: true },
@@ -17,6 +17,8 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const count = useCart(selectCartCount)
+  const theme = useTheme((s) => s.theme)
+  const toggleTheme = useTheme((s) => s.toggle)
   const { pathname } = useLocation()
   // the mobile menu is open only for the page it was opened on, so navigating closes it
   const open = openPath === pathname
@@ -41,6 +43,9 @@ export default function Navbar() {
             {links.map((l) => <li key={l.to}><NavLink to={l.to} end={l.end} className={linkCls}>{l.label}</NavLink></li>)}
           </ul>
           <div className="flex items-center gap-1">
+            <button type="button" className={iconBtn} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} title={theme === 'dark' ? 'Light mode' : 'Dark mode'} onClick={toggleTheme}>
+              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
             <button type="button" className={iconBtn} aria-label="Search" onClick={() => setSearchOpen(true)}><Search size={19} /></button>
             <NavLink to="/dashboard" className={iconBtn} aria-label="My account"><User size={19} /></NavLink>
             <NavLink to="/cart" className={iconBtn} aria-label={`Shopping cart, ${count} item${count === 1 ? '' : 's'}`}>

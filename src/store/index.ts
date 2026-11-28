@@ -125,3 +125,45 @@ export function resetDemoData() {
   useOrders.getState().clear()
   useProfile.getState().clear()
 }
+
+/* ───────── Theme (dark / light) ───────── */
+export type ThemeMode = 'dark' | 'light'
+
+function applyTheme(theme: ThemeMode) {
+  if (typeof document === 'undefined') return
+  document.documentElement.dataset.theme = theme
+  document.documentElement.style.colorScheme = theme
+}
+
+interface ThemeState {
+  theme: ThemeMode
+  setTheme: (theme: ThemeMode) => void
+  toggle: () => void
+}
+
+export const useTheme = create<ThemeState>()(
+  persist(
+    (set, get) => ({
+      theme: 'dark',
+      setTheme: (theme) => {
+        applyTheme(theme)
+        set({ theme })
+      },
+      toggle: () => {
+        const next: ThemeMode = get().theme === 'dark' ? 'light' : 'dark'
+        applyTheme(next)
+        set({ theme: next })
+      },
+    }),
+    {
+      name: 'kawn-theme',
+      onRehydrateStorage: () => (state) => {
+        applyTheme(state?.theme ?? 'dark')
+      },
+    },
+  ),
+)
+
+if (typeof document !== 'undefined') {
+  applyTheme(useTheme.getState().theme)
+}

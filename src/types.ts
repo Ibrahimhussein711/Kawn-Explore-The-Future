@@ -37,6 +37,8 @@ export interface Product {
   has3D: boolean
   /** Optional GLB/GLTF path (e.g. /models/skydrive.glb). Falls back to the procedural model. */
   glbUrl?: string
+  /** Optional Sketchfab embed URL (e.g. https://sketchfab.com/models/<uid>/embed). */
+  sketchfabUrl?: string
   specs: Spec[]
   hotspots?: Hotspot[]
   badge?: string

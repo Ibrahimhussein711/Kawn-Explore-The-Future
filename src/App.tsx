@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/layout/Layout'
+import SplashScreen from './components/common/SplashScreen'
 import Home from './pages/Home'
 import Categories from './pages/Categories'
 import ProductListing from './pages/ProductListing'
@@ -26,6 +27,7 @@ function RouteFallback() {
 export default function App() {
   return (
     <BrowserRouter>
+      <SplashScreen />
       <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route element={<Layout />}>

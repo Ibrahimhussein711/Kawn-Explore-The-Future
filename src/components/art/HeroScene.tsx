@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { useTheme } from '../../store'
 
 function rng(seed: number) {
   return () => {
@@ -21,8 +22,9 @@ function Flyer({ x, y, s = 1, flip = false }: { x: number; y: number; s?: number
   )
 }
 
-/** Procedural night-city hero artwork: planet, skyline, glowing atrium and flying vehicles. */
+/** Procedural futuristic city hero artwork: planet, skyline, glowing atrium and flying vehicles. */
 export default function HeroScene({ className = '' }: { className?: string }) {
+  const light = useTheme((s) => s.theme) === 'light'
   const towers = useMemo(() => {
     const r = rng(2050)
     const out: { x: number; w: number; h: number; wins: { x: number; y: number; on: boolean }[] }[] = []
@@ -42,25 +44,29 @@ export default function HeroScene({ className = '' }: { className?: string }) {
     <svg viewBox="0 0 900 560" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" className={`block h-full w-full ${className}`}>
       <defs>
         <linearGradient id="hs-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#030817" /><stop offset="0.55" stopColor="#0a1e55" /><stop offset="1" stopColor="#1b4aa8" />
+          <stop offset="0" stopColor={light ? '#e4eeff' : '#030817'} />
+          <stop offset="0.55" stopColor={light ? '#cfe1ff' : '#0a1e55'} />
+          <stop offset="1" stopColor={light ? '#9bc0ff' : '#1b4aa8'} />
         </linearGradient>
         <radialGradient id="hs-planet" cx="35%" cy="30%" r="80%">
-          <stop offset="0" stopColor="#8fb8ff" /><stop offset="0.45" stopColor="#3a63d0" /><stop offset="1" stopColor="#0b1a55" />
+          <stop offset="0" stopColor={light ? '#ffffff' : '#8fb8ff'} />
+          <stop offset="0.45" stopColor={light ? '#7fb2ff' : '#3a63d0'} />
+          <stop offset="1" stopColor={light ? '#3c73dc' : '#0b1a55'} />
         </radialGradient>
         <radialGradient id="hs-halo" cx="50%" cy="50%" r="50%">
-          <stop offset="0.7" stopColor="#4aa0ff" stopOpacity="0.5" /><stop offset="1" stopColor="#4aa0ff" stopOpacity="0" />
+          <stop offset="0.7" stopColor="#4aa0ff" stopOpacity={light ? '0.3' : '0.5'} /><stop offset="1" stopColor="#4aa0ff" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="hs-water" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#1a4ab0" stopOpacity="0.8" /><stop offset="1" stopColor="#030817" />
+          <stop offset="0" stopColor={light ? '#7fb0ff' : '#1a4ab0'} stopOpacity="0.8" /><stop offset="1" stopColor={light ? '#eef4ff' : '#030817'} />
         </linearGradient>
         <linearGradient id="hs-tower" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#173a86" /><stop offset="1" stopColor="#0a1b46" />
+          <stop offset="0" stopColor={light ? '#5a88d8' : '#173a86'} /><stop offset="1" stopColor={light ? '#2f59a8' : '#0a1b46'} />
         </linearGradient>
         <filter id="hs-blur"><feGaussianBlur stdDeviation="6" /></filter>
       </defs>
 
       <rect width="900" height="560" fill="url(#hs-sky)" />
-      {Array.from({ length: 60 }, (_, i) => {
+      {!light && Array.from({ length: 60 }, (_, i) => {
         const r = rng(i + 7)
         return <circle key={i} cx={r() * 900} cy={r() * 300} r={0.5 + r() * 1.2} fill="#fff" opacity={0.25 + r() * 0.6} />
       })}
